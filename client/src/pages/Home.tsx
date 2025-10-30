@@ -7,8 +7,7 @@ import { ManualInputModal } from "@/components/ManualInputModal";
 import { FullListModal } from "@/components/FullListModal";
 import { QRScannerModal } from "@/components/QRScannerModal";
 import { GroceryListItem } from "@/components/GroceryListItem";
-import { SuggestedItemCard } from "@/components/SuggestedItemCard";
-import { type GroceryItem, type GroceryCategory, suggestedItems } from "@shared/schema";
+import { type GroceryItem, type GroceryCategory } from "@shared/schema";
 import { queryClient, apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 
@@ -155,11 +154,11 @@ export default function Home() {
             {/* Grocery List Grid */}
             <div className="flex-1">
               {isLoading ? (
-                <div className="bg-white rounded-xl border-2 border-green-dark/30 p-8 text-center">
+                <div className="bg-white rounded-xl border-2 border-green-dark/30 p-8 flex items-center justify-center min-h-[400px]">
                   <p className="text-muted-foreground">Loading...</p>
                 </div>
               ) : !hasItems ? (
-                <div className="bg-white rounded-xl border-2 border-green-dark/30 p-12 text-center">
+                <div className="bg-white rounded-xl border-2 border-green-dark/30 p-12 flex items-center justify-center min-h-[400px]">
                   <p data-testid="text-empty-message" className="text-lg text-muted-foreground">
                     Your grocery list is empty. Add items using Scan or Self Input!
                   </p>
@@ -184,23 +183,6 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Suggested Items Section */}
-        <div className="relative z-20">
-          <h3 className="text-2xl font-bold text-green-dark mb-6">
-            Suggested based off items in pantry expiring soon
-          </h3>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            {suggestedItems.map((item, index) => (
-              <SuggestedItemCard
-                key={`${item.name}-${index}`}
-                name={item.name}
-                category={item.category}
-                onAdd={handleAddItem}
-              />
-            ))}
-          </div>
-        </div>
       </div>
 
       {/* Modals */}

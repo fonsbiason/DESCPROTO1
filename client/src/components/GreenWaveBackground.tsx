@@ -1,6 +1,6 @@
 export function GreenWaveBackground() {
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden">
+    <div className="absolute inset-0 pointer-events-none overflow-hidden">
       {/* Top wave - lighter green */}
       <svg 
         className="absolute w-full" 
